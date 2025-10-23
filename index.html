@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovate Oman Platform - منصة ابتكر عُمان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2E86AB;
+            --secondary-color: #A23B72;
+            --accent-color: #F18F01;
+            --light-color: #F8F9FA;
+            --dark-color: #2B2D42;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الشريط العلوي */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* قائمة الهامبرجر للشاشات الصغيرة */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(46, 134, 171, 0.8), rgba(162, 59, 114, 0.8)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%232E86AB"/><text x="50%" y="50%" font-family="Arial" font-size="24" fill="white" text-anchor="middle">خلفية تعكس الابتكار العُماني</text></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* قسم المميزات */
+        .features {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* قسم المسارات التعليمية */
+        .learning-paths {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+        
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .path-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .path-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .path-image {
+            height: 150px;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .path-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .path-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .path-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* قسم الإحصائيات */
+        .stats {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* قسم التقييم */
+        .assessment {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .assessment-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .assessment-card {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .assessment-level {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* قسم الأطفال المبتكرين */
+        .young-innovators {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+        
+        .innovators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .innovator-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .innovator-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .innovator-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .innovator-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+        }
+        
+        .innovator-content {
+            padding: 1.5rem;
+        }
+        
+        .innovator-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* الفوتر */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+        }
+
+        /* نماذج التسجيل */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        /* الترجمة */
+        .lang-toggle {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        .bilingual {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .bilingual .english {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: flex;
+                position: absolute;
+                left: 20px;
+                top: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .auth-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* أنماط الصور المخصصة */
+        .innovation-camp {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                       url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><rect width="400" height="250" fill="%232E86AB"/><rect x="50" y="30" width="300" height="40" fill="%23F18F01" rx="5"/><circle cx="100" cy="120" r="30" fill="%23A23B72"/><circle cx="200" cy="120" r="30" fill="%23F18F01"/><circle cx="300" cy="120" r="30" fill="%232E86AB"/><rect x="80" y="170" width="240" height="40" fill="%23F18F01" rx="5"/><text x="200" y="195" font-family="Arial" font-size="14" fill="white" text-anchor="middle">أطفال عُمان يبتكرون</text></svg>');
+        }
+        
+        .robotics-competition {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                       url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><rect width="400" height="250" fill="%23A23B72"/><rect x="100" y="50" width="200" height="120" fill="%232E86AB" rx="10"/><circle cx="150" cy="100" r="15" fill="%23F18F01"/><circle cx="250" cy="100" r="15" fill="%23F18F01"/><rect x="170" y="130" width="60" height="10" fill="%23F18F01" rx="5"/><rect x="50" y="190" width="300" height="40" fill="%23F18F01" rx="5"/><text x="200" y="215" font-family="Arial" font-size="14" fill="white" text-anchor="middle">مسابقة الروبوتات</text></svg>');
+        }
+        
+        .tech-projects {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                       url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><rect width="400" height="250" fill="%23F18F01"/><rect x="80" y="40" width="240" height="140" fill="%232E86AB" rx="10"/><circle cx="150" cy="110" r="20" fill="%23A23B72"/><circle cx="250" cy="110" r="20" fill="%23A23B72"/><rect x="120" y="60" width="160" height="20" fill="%23F18F01" rx="5"/><rect x="50" y="200" width="300" height="30" fill="%23A23B72" rx="5"/><text x="200" y="220" font-family="Arial" font-size="12" fill="white" text-anchor="middle">مشاريع تكنولوجية مبتكرة</text></svg>');
+        }
+
+        /* إخفاء الأقسام المطلوب إخفاؤها */
+        .trainers-section,
+        .contact-section,
+        .stats-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    <h1>ابتكر عُمان | Innovate Oman</h1>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">الرئيسية | Home</a></li>
+                    <li><a href="#paths">المسارات | Paths</a></li>
+                    <li><a href="#assessment">اكتشف موهبتك | Discover</a></li>
+                    <li><a href="#innovators">المبتكرون الصغار | Young Innovators</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="lang-toggle" id="langToggle">EN</button>
+                    <button class="btn btn-outline" onclick="showModal('login-modal')">تسجيل الدخول | Login</button>
+                    <button class="btn btn-primary" onclick="showModal('register-modal')">انضم إلينا | Join Us</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>منصة ابتكر عُمان</h2>
+            <p class="bilingual">
+                <span>إشعال طاقات العقول الشابة نحو المستقبل. منصة وطنية مفتوحة المصدر لتنمية مهارات الابتكار في مجالات STEAM</span>
+                <span class="english">Igniting young minds towards the future. A national open-source platform for developing innovation skills in STEAM fields.</span>
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;" onclick="showModal('register-modal')">
+                    ابدأ رحلة الابتكار | Start Innovation Journey
+                </button>
+                <button class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;" onclick="scrollToSection('features')">
+                    تعرف أكثر | Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا منصة ابتكر عُمان؟</h2>
+                <p class="bilingual">
+                    <span>منصة شاملة تجمع كل ما تحتاجه لتصبح مبتكراً ومبدعاً</span>
+                    <span class="english">A comprehensive platform that brings together everything you need to become an innovator and creator</span>
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>محتوى مفتوح المصدر</h3>
+                    <p class="bilingual">
+                        <span>موارد تعليمية مجانية ومتاحة للجميع يمكنك تطويرها ومشاركتها</span>
+                        <span class="english">Free educational resources available to everyone that you can develop and share</span>
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>مجتمع تفاعلي</h3>
+                    <p class="bilingual">
+                        <span>انضم إلى مجتمع من المبتكرين، المدربين، والخبراء في مختلف المجالات</span>
+                        <span class="english">Join a community of innovators, trainers, and experts in various fields</span>
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-road"></i></div>
+                    <h3>مسارات تعليمية</h3>
+                    <p class="bilingual">
+                        <span>مسارات تعلم مخصصة في البرمجة، الروبوتات، التصميم، والإلكترونيات</span>
+                        <span class="english">Customized learning paths in programming, robotics, design, and electronics</span>
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>تحديات ومسابقات</h3>
+                    <p class="bilingual">
+                        <span>شارك في تحديات أسبوعية ومسابقات وطنية لعرض مشاريعك الابتكارية</span>
+                        <span class="english">Participate in weekly challenges and national competitions to showcase your innovative projects</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المسارات التعليمية -->
+    <section class="learning-paths" id="paths">
+        <div class="container">
+            <div class="section-title">
+                <h2>مساراتنا التعليمية</h2>
+                <p class="bilingual">
+                    <span>اختر مسارك وابدأ رحلة الابتكار</span>
+                    <span class="english">Choose your path and start your innovation journey</span>
+                </p>
+            </div>
+            <div class="paths-grid">
+                <div class="path-card">
+                    <div class="path-image"><i class="fas fa-robot"></i></div>
+                    <div class="path-content">
+                        <h3>الروبوتات والبرمجة</h3>
+                        <p class="bilingual">
+                            <span>تعلم برمجة الروبوتات وتطوير التطبيقات الذكية</span>
+                            <span class="english">Learn robot programming and develop smart applications</span>
+                        </p>
+                        <div class="path-meta">
+                            <span><i class="fas fa-clock"></i> 12 أسبوع | weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> مبتدئ | Beginner</span>
+                        </div>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            ابدأ التعلم | Start Learning
+                        </button>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-image"><i class="fas fa-palette"></i></div>
+                    <div class="path-content">
+                        <h3>التصميم والإبداع</h3>
+                        <p class="bilingual">
+                            <span>أبدع في التصميم الثلاثي الأبعاد والفنون الرقمية</span>
+                            <span class="english">Excel in 3D design and digital arts</span>
+                        </p>
+                        <div class="path-meta">
+                            <span><i class="fas fa-clock"></i> 10 أسابيع | weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> مبتدئ | Beginner</span>
+                        </div>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            ابدأ التعلم | Start Learning
+                        </button>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-image"><i class="fas fa-microchip"></i></div>
+                    <div class="path-content">
+                        <h3>الإلكترونيات الذكية</h3>
+                        <p class="bilingual">
+                            <span>اصنع مشاريع إلكترونية مبتكرة باستخدام Arduino وRaspberry Pi</span>
+                            <span class="english">Create innovative electronic projects using Arduino and Raspberry Pi</span>
+                        </p>
+                        <div class="path-meta">
+                            <span><i class="fas fa-clock"></i> 14 أسبوع | weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> متوسط | Intermediate</span>
+                        </div>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            ابدأ التعلم | Start Learning
+                        </button>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-image"><i class="fas fa-brain"></i></div>
+                    <div class="path-content">
+                        <h3>التقنيات الناشئة</h3>
+                        <p class="bilingual">
+                            <span>استكشاف الذكاء الاصطناعي، IoT، والواقع الافتراضي</span>
+                            <span class="english">Explore Artificial Intelligence, IoT, and Virtual Reality</span>
+                        </p>
+                        <div class="path-meta">
+                            <span><i class="fas fa-clock"></i> 16 أسبوع | weeks</span>
+                            <span><i class="fas fa-user-graduate"></i> متقدم | Advanced</span>
+                        </div>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            ابدأ التعلم | Start Learning
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأطفال المبتكرين -->
+    <section class="young-innovators" id="innovators">
+        <div class="container">
+            <div class="section-title">
+                <h2>المبتكرون الصغار</h2>
+                <p class="bilingual">
+                    <span>أطفال عُمان يبدعون ويبتكرون مستقبلاً مشرقاً</span>
+                    <span class="english">Omani children creating and innovating for a bright future</span>
+                </p>
+            </div>
+            <div class="innovators-grid">
+                <div class="innovator-card">
+                    <div class="innovator-image innovation-camp"></div>
+                    <div class="innovator-content">
+                        <h3>مخيم الابتكار الصيفي</h3>
+                        <p class="bilingual">
+                            <span>أطفال عُمان يتعلمون البرمجة والروبوتات في مخيمات الابتكار الصيفية التي تجمع بين التعلم والتشويق</span>
+                            <span class="english">Omani children learning programming and robotics in summer innovation camps that combine learning and excitement</span>
+                        </p>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            شاهد المزيد | See More
+                        </button>
+                    </div>
+                </div>
+                <div class="innovator-card">
+                    <div class="innovator-image robotics-competition"></div>
+                    <div class="innovator-content">
+                        <h3>مسابقة الروبوتات المدرسية</h3>
+                        <p class="bilingual">
+                            <span>طلاب المدارس العُمانية يشاركون في مسابقات الروبوتات المحلية والدولية بعروض متميزة</span>
+                            <span class="english">Omani school students participating in local and international robotics competitions with outstanding performances</span>
+                        </p>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            شاهد المزيد | See More
+                        </button>
+                    </div>
+                </div>
+                <div class="innovator-card">
+                    <div class="innovator-image tech-projects"></div>
+                    <div class="innovator-content">
+                        <h3>مشاريع تكنولوجية مبتكرة</h3>
+                        <p class="bilingual">
+                            <span>أطفال عُمان يطورون حلولاً تكنولوجية مبتكرة لمشاكل محلية باستخدام أحدث التقنيات</span>
+                            <span class="english">Omani children developing innovative technological solutions for local problems using the latest technologies</span>
+                        </p>
+                        <button class="btn btn-outline" style="margin-top: 1rem; color: var(--primary-color); border-color: var(--primary-color);">
+                            شاهد المزيد | See More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اكتشاف المواهب -->
+    <section class="assessment" id="assessment">
+        <div class="container">
+            <div class="section-title">
+                <h2>اكتشف موهبتك</h2>
+                <p class="bilingual">
+                    <span>اختبارات علمية لاكتشاف ميولك وقدراتك في مجالات STEAM</span>
+                    <span class="english">Scientific assessments to discover your interests and abilities in STEAM fields</span>
+                </p>
+            </div>
+            <div class="assessment-cards">
+                <div class="assessment-card">
+                    <h3>المرحلة الابتدائية</h3>
+                    <div class="assessment-level bilingual">
+                        <span>من 6 إلى 12 سنة</span>
+                        <span class="english">Ages 6 to 12</span>
+                    </div>
+                    <p class="bilingual">
+                        <span>اكتشاف المواهب المبكرة والميول الإبداعية</span>
+                        <span class="english">Discovering early talents and creative inclinations</span>
+                    </p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">
+                        ابدأ التقييم | Start Assessment
+                    </button>
+                </div>
+                <div class="assessment-card">
+                    <h3>المرحلة المتوسطة</h3>
+                    <div class="assessment-level bilingual">
+                        <span>من 13 إلى 15 سنة</span>
+                        <span class="english">Ages 13 to 15</span>
+                    </div>
+                    <p class="bilingual">
+                        <span>تقييم الميول المهنية والقدرات القيادية</span>
+                        <span class="english">Assessing career interests and leadership abilities</span>
+                    </p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">
+                        ابدأ التقييم | Start Assessment
+                    </button>
+                </div>
+                <div class="assessment-card">
+                    <h3>المرحلة الثانوية</h3>
+                    <div class="assessment-level bilingual">
+                        <span>من 16 إلى 18 سنة</span>
+                        <span class="english">Ages 16 to 18</span>
+                    </div>
+                    <p class="bilingual">
+                        <span>توجيه نحو التخصصات الجامعية والمهنية</span>
+                        <span class="english">Guidance towards university majors and careers</span>
+                    </p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">
+                        ابدأ التقييم | Start Assessment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ابتكر عُمان | Innovate Oman</h3>
+                    <p class="bilingual">
+                        <span>منصة الابتكار المفتوحة لكل شاب عُماني. إشعال طاقات العقول الشابة نحو المستقبل.</span>
+                        <span class="english">Open innovation platform for every Omani youth. Igniting young minds towards the future.</span>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة | Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية | Home</a></li>
+                        <li><a href="#paths">المسارات التعليمية | Learning Paths</a></li>
+                        <li><a href="#assessment">اكتشف موهبتك | Discover Talent</a></li>
+                        <li><a href="#innovators">المبتكرون الصغار | Young Innovators</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>الموارد | Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">المكتبة المفتوحة | Open Library</a></li>
+                        <li><a href="#">أدلة المدربين | Trainer Guides</a></li>
+                        <li><a href="#">الأسئلة الشائعة | FAQ</a></li>
+                        <li><a href="#">الدعم الفني | Technical Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p class="bilingual">
+                    <span>&copy; 2024 منصة ابتكر عُمان. جميع الحقوق محفوظة.</span>
+                    <span class="english">&copy; 2024 Innovate Oman Platform. All rights reserved.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تسجيل الدخول | Login</h2>
+                <button class="close-modal" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email" class="bilingual">
+                        <span>البريد الإلكتروني</span>
+                        <span class="english">Email Address</span>
+                    </label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" class="bilingual">
+                        <span>كلمة المرور</span>
+                        <span class="english">Password</span>
+                    </label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    تسجيل الدخول | Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة التسجيل -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>انضم إلى منصة ابتكر عُمان | Join Innovate Oman Platform</h2>
+                <button class="close-modal" onclick="closeModal('register-modal')">&times;</button>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name" class="bilingual">
+                        <span>الاسم الكامل</span>
+                        <span class="english">Full Name</span>
+                    </label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email" class="bilingual">
+                        <span>البريد الإلكتروني</span>
+                        <span class="english">Email Address</span>
+                    </label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone" class="bilingual">
+                        <span>رقم الهاتف</span>
+                        <span class="english">Phone Number</span>
+                    </label>
+                    <input type="tel" id="register-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-role" class="bilingual">
+                        <span>أنا</span>
+                        <span class="english">I am a</span>
+                    </label>
+                    <select id="register-role" required>
+                        <option value="">اختر الدور | Select Role</option>
+                        <option value="student">طالب/متعلم | Student/Learner</option>
+                        <option value="trainer">مدرب/معلم | Trainer/Teacher</option>
+                        <option value="parent">ولي أمر | Parent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="register-password" class="bilingual">
+                        <span>كلمة المرور</span>
+                        <span class="english">Password</span>
+                    </label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    إنشاء حساب | Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // نظام إدارة النماذج والواجهة
+        const app = {
+            currentUser: null,
+            currentLang: 'ar',
+            
+            init() {
+                this.setupEventListeners();
+                this.loadUserData();
+                this.setupHamburgerMenu();
+                this.setupLanguageToggle();
+            },
+            
+            setupEventListeners() {
+                // التنقل السلس
+                const scrollLinks = document.querySelectorAll('a[href^="#"]');
+                scrollLinks.forEach(link => {
+                    link.addEventListener('click', this.smoothScroll);
+                });
+                
+                // نماذج التسجيل
+                document.getElementById('login-form').addEventListener('submit', this.handleLogin.bind(this));
+                document.getElementById('register-form').addEventListener('submit', this.handleRegister.bind(this));
+                
+                // تأثيرات التمرير
+                this.setupScrollAnimations();
+            },
+            
+            setupHamburgerMenu() {
+                const hamburger = document.getElementById('hamburger');
+                const navLinks = document.getElementById('navLinks');
+                
+                hamburger.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    hamburger.classList.toggle('active');
+                });
+            },
+            
+            setupLanguageToggle() {
+                const langToggle = document.getElementById('langToggle');
+                langToggle.addEventListener('click', () => {
+                    this.toggleLanguage();
+                });
+            },
+            
+            toggleLanguage() {
+                this.currentLang = this.currentLang === 'ar' ? 'en' : 'ar';
+                document.getElementById('langToggle').textContent = this.currentLang === 'ar' ? 'EN' : 'AR';
+                
+                // يمكن إضافة منطق لتبديل اللغة بشكل كامل هنا
+                // هذا مثال مبسط لتغيير النصوص
+                if (this.currentLang === 'en') {
+                    document.querySelector('title').textContent = 'Innovate Oman Platform - Open Innovation Platform for Every Omani Youth';
+                } else {
+                    document.querySelector('title').textContent = 'منصة ابتكر عُمان - منصة الابتكار المفتوحة لكل شاب عُماني';
+                }
+            },
+            
+            smoothScroll(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // إغلاق قائمة الهامبرجر على الأجهزة المحمولة
+                    const navLinks = document.getElementById('navLinks');
+                    const hamburger = document.getElementById('hamburger');
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    }
+                }
+            },
+            
+            setupScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+                
+                const animatedElements = document.querySelectorAll('.feature-card, .path-card, .assessment-card, .innovator-card');
+                animatedElements.forEach(el => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(20px)';
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(el);
+                });
+            },
+            
+            handleLogin(e) {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // محاكاة عملية تسجيل الدخول
+                if (email && password) {
+                    alert(this.currentLang === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Login successful!');
+                    closeModal('login-modal');
+                    this.currentUser = { email, name: 'مستخدم' };
+                    this.updateUI();
+                }
+            },
+            
+            handleRegister(e) {
+                e.preventDefault();
+                const formData = {
+                    name: document.getElementById('register-name').value,
+                    email: document.getElementById('register-email').value,
+                    phone: document.getElementById('register-phone').value,
+                    role: document.getElementById('register-role').value,
+                    password: document.getElementById('register-password').value
+                };
+                
+                // محاكاة عملية التسجيل
+                if (this.validateRegister(formData)) {
+                    alert(this.currentLang === 'ar' ? 'تم إنشاء الحساب بنجاح! مرحباً بك في منصة ابتكر عُمان' : 'Account created successfully! Welcome to Innovate Oman Platform');
+                    closeModal('register-modal');
+                    this.currentUser = formData;
+                    this.updateUI();
+                }
+            },
+            
+            validateRegister(data) {
+                // تحقق بسيط من البيانات
+                if (!data.name || !data.email || !data.phone || !data.role || !data.password) {
+                    alert(this.currentLang === 'ar' ? 'يرجى ملء جميع الحقول' : 'Please fill all fields');
+                    return false;
+                }
+                return true;
+            },
+            
+            updateUI() {
+                if (this.currentUser) {
+                    // تحديث الواجهة للمستخدم المسجل
+                    const authButtons = document.querySelector('.auth-buttons');
+                    authButtons.innerHTML = `
+                        <span style="color: white; margin: 0 1rem;">${this.currentLang === 'ar' ? 'مرحباً' : 'Welcome'} ${this.currentUser.name}</span>
+                        <button class="btn btn-outline" onclick="app.logout()">${this.currentLang === 'ar' ? 'تسجيل الخروج' : 'Logout'}</button>
+                    `;
+                }
+            },
+            
+            logout() {
+                this.currentUser = null;
+                location.reload();
+            },
+            
+            loadUserData() {
+                // تحميل بيانات المستخدم من localStorage
+                const savedUser = localStorage.getItem('innovateOmanUser');
+                if (savedUser) {
+                    this.currentUser = JSON.parse(savedUser);
+                    this.updateUI();
+                }
+            },
+            
+            saveUserData() {
+                if (this.currentUser) {
+                    localStorage.setItem('innovateOmanUser', JSON.stringify(this.currentUser));
+                }
+            }
+        };
+
+        // دوال إدارة النوافذ المنبثقة
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // دالة التمرير إلى قسم معين
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                window.scrollTo({
+                    top: section.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+</body>
+</html>
